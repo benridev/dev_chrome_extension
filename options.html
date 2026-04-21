@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redmine Collapse Insert – Settings</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      background: #f0f4f8;
+      color: #222;
+      min-height: 100vh;
+    }
+    header {
+      background: #2d6a8f;
+      color: #fff;
+      padding: 18px 28px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .page { max-width: 500px; margin: 32px auto; padding: 0 20px; }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #666;
+    }
+    input[type="text"] {
+      padding: 10px 13px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 14px;
+      transition: border-color 0.15s;
+      width: 100%;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #2d6a8f;
+      box-shadow: 0 0 0 3px rgba(45,106,143,0.12);
+    }
+    .hint { font-size: 12px; color: #888; line-height: 1.5; }
+    .preview-box {
+      background: #f4f7fa;
+      border: 1px solid #dde3e9;
+      border-radius: 7px;
+      padding: 14px 16px;
+      font-family: 'SFMono-Regular', 'Consolas', monospace;
+      font-size: 12px;
+      color: #444;
+      white-space: pre;
+      line-height: 1.7;
+    }
+    .preview-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #999;
+      margin-bottom: 8px;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    button {
+      padding: 9px 22px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: background 0.15s;
+    }
+    #save { background: #2d6a8f; color: #fff; }
+    #save:hover { background: #1e5070; }
+    #reset { background: #eee; color: #555; border: 1px solid #ccc; }
+    #reset:hover { background: #e0e0e0; }
+    #status { font-size: 13px; color: #2e7d32; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>⚙️ Redmine Collapse Insert — Settings</header>
+  <div class="page">
+    <div class="card">
+      <div class="field">
+        <label>Redmine Domain(s)</label>
+        <input id="domains" type="text" placeholder="redmine.example.com">
+        <p class="hint">Hostname of your Redmine instance. The extension activates only on pages matching this domain. Separate multiple domains with comma or space (e.g. <code>redmine.foo.com, redmine.bar.com</code>). Do not include <code>https://</code> or paths.</p>
+      </div>
+      <div class="field">
+        <label>Default Collapse Label</label>
+        <input id="label" type="text" placeholder="Details...">
+        <p class="hint">This is the clickable link text shown in Redmine when the block is collapsed, e.g. "Details...", "Show attachments", "View more".</p>
+      </div>
+      <div>
+        <div class="preview-label">Preview</div>
+        <div class="preview-box" id="preview"></div>
+      </div>
+      <div class="actions">
+        <button id="save">Save</button>
+        <button id="reset">Reset to default</button>
+        <span id="status"></span>
+      </div>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

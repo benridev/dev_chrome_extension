@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Redmine Collapse Insert",
+  "version": "1.5.0",
+  "description": "Insert collapse sections and list subtask URLs in Redmine issues.",
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "options_page": "options.html",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
